@@ -72,4 +72,9 @@ public class CountryRepository {
 
 		return countries.get(name);
 	}
+
+	public void addCountry(Country country) {
+		
+		countries.put(country.getName(), country);
+	}
 }

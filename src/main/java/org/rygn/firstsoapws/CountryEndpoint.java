@@ -6,6 +6,8 @@ import org.springframework.ws.server.endpoint.annotation.PayloadRoot;
 import org.springframework.ws.server.endpoint.annotation.RequestPayload;
 import org.springframework.ws.server.endpoint.annotation.ResponsePayload;
 
+import io.spring.guides.gs_producing_web_service.countries.AddCountryRequest;
+import io.spring.guides.gs_producing_web_service.countries.AddCountryResponse;
 import io.spring.guides.gs_producing_web_service.countries.GetCountryRequest;
 import io.spring.guides.gs_producing_web_service.countries.GetCountryResponse;
 
@@ -28,6 +30,19 @@ public class CountryEndpoint {
 		GetCountryResponse response = new GetCountryResponse();
 		
 		response.setCountry(countryRepository.findCountry(request.getName()));
+
+		return response;
+	}
+	
+	@PayloadRoot(namespace = NAMESPACE_URI, localPart = "addCountryRequest")
+	@ResponsePayload
+	public AddCountryResponse addCountry(@RequestPayload AddCountryRequest request) {
+		
+		countryRepository.addCountry(request.getCountry());
+		
+		AddCountryResponse response = new AddCountryResponse();
+		
+		response.setCountry(countryRepository.findCountry(request.getCountry().getName()));
 
 		return response;
 	}
