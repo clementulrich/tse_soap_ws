@@ -25,6 +25,7 @@
             <xs:element name="currency" type="tns:currency"/>
             <xs:element name="language" type="xs:string"/>
             <xs:element name="flagColors" type="xs:string"/>
+            <xs:element name="mainDish" type="xs:string"/>
         </xs:sequence>
     </xs:complexType>
 
@@ -35,6 +36,7 @@
             <xs:enumeration value="PLN"/>
             <xs:enumeration value="USD"/>
             <xs:enumeration value="YEN"/>
+            <xs:enumeration value="CNY"/>
         </xs:restriction>
     </xs:simpleType>
 </xs:schema>

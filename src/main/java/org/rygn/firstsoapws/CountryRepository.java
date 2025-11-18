@@ -24,6 +24,7 @@ public class CountryRepository {
 		spain.setPopulation(46704314);
 		spain.setLanguage("Spanish");
 		spain.setFlagColors("Red, yellow");
+		spain.setMainDish("Paella");
 
 		countries.put(spain.getName(), spain);
 
@@ -34,6 +35,7 @@ public class CountryRepository {
 		poland.setPopulation(38186860);
 		poland.setLanguage("Polish");
 		poland.setFlagColors("Red, white");
+		poland.setMainDish("Goulash");
 
 		countries.put(poland.getName(), poland);
 
@@ -44,6 +46,7 @@ public class CountryRepository {
 		uk.setPopulation(63705000);
 		uk.setLanguage("English");
 		uk.setFlagColors("Red, blue, white");
+		uk.setMainDish("Beans");
 
 		countries.put(uk.getName(), uk);
 		
@@ -54,6 +57,7 @@ public class CountryRepository {
 		usa.setPopulation(637050000);
 		usa.setLanguage("English");
 		usa.setFlagColors("Red, blue, white");
+		usa.setMainDish("Burger");
 
 		countries.put(usa.getName(), usa);
 		
@@ -64,8 +68,20 @@ public class CountryRepository {
 		japan.setPopulation(125000000);
 		japan.setLanguage("Japanese");
 		japan.setFlagColors("Red, white");
+		japan.setMainDish("Sushi");
 
 		countries.put(japan.getName(), japan);
+		
+		Country china = new Country();
+		china.setName("China");
+		china.setCapital("Beijing");
+		china.setCurrency(Currency.YEN);
+		china.setPopulation(1400000000);
+		china.setLanguage("Chinese");
+		china.setFlagColors("Red, Yellow");
+		china.setMainDish("Lacked duck");
+
+		countries.put(china.getName(), china);
 	}
 
 	public Country findCountry(String name) {
